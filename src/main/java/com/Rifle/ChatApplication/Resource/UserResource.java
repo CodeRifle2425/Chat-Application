@@ -2,7 +2,6 @@ package com.Rifle.ChatApplication.Resource;
 
 import com.Rifle.ChatApplication.Domain.User;
 import com.Rifle.ChatApplication.Repository.UserRepo;
-import com.Rifle.ChatApplication.Service.ServiceImpl.Cache;
 import com.Rifle.ChatApplication.Service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,23 +36,15 @@ public class UserResource {
     @GetMapping("/{id}")
     public ResponseEntity<User> getUser(@PathVariable Long id) {
 
-        Cache cache = Cache.getInstance();
-
-        // check if the user is in the cache
-        if (cache.contains(id)){
-            log.debug("Searched in Cache {}", id);
-            return ResponseEntity.ok(cache.getId(id));
-        }
-
-        // not in cache -> find in db
         Optional<User> user = userRepo.findById(id);
 
-        // if found in db -> store in the cache
-        if (user.isPresent()){
-            cache.put(id, user.get());
+        if (user.isPresent() && !user.isEmpty()){
+            return ResponseEntity.ok(user.get());
+        }
+        else {
+            return ResponseEntity.notFound().build();
         }
 
-        return user.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
 }
