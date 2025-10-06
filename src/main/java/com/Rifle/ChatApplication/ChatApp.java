@@ -24,7 +24,7 @@ public class ChatApp implements CommandLineRunner {
 		User adminAccount = userRepo.findByRole(Role.ADMIN);
 		if (adminAccount == null){
 			User user = new User();
-			user.setEmail("admin@gmail.com");
+			user.setEmail("admin@rifle.com");
 			user.setFirstName("admin");
 			user.setLastName("admin");
 			user.setRole(Role.ADMIN);
