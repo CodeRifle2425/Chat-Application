@@ -45,6 +45,7 @@ public class AuthenticationService {
 
         JwtAuthenticationResponse jwtAuthenticationResponse = new JwtAuthenticationResponse();
         jwtAuthenticationResponse.setToken(jwt);
+        jwtAuthenticationResponse.setRole(user.getRole());
 //        jwtAuthenticationResponse.setRefreshToken(refreshtoken);
 
         return jwtAuthenticationResponse;
